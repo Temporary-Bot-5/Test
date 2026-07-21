@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>🤖 Agent Hub</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Consolas', 'Courier New', monospace;
+            background: radial-gradient(circle at top, #0b1020 0%, #05060d 100%);
+            color: #d6e1ff;
+            min-height: 100vh;
+            padding: 24px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; }
+        h1 {
+            font-size: 28px;
+            color: #7cf0ff;
+            text-shadow: 0 0 12px rgba(124, 240, 255, 0.4);
+            margin-bottom: 20px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .card {
+            background: rgba(20, 28, 50, 0.7);
+            border: 1px solid #2a3a66;
+            border-radius: 10px;
+            padding: 18px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 0 20px rgba(80, 120, 255, 0.08);
+        }
+        .card h2 {
+            color: #9ab8ff;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+        }
+        .card p { font-size: 15px; line-height: 1.5; }
+        .progress-bar {
+            background: #141c32;
+            border-radius: 6px;
+            overflow: hidden;
+            height: 14px;
+            margin-top: 10px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #7cf0ff);
+            box-shadow: 0 0 10px rgba(124, 240, 255, 0.6);
+            transition: width 0.6s ease;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+        th, td {
+            text-align: left;
+            padding: 10px;
+            border-bottom: 1px solid #2a3a66;
+        }
+        th { color: #7cf0ff; text-transform: uppercase; font-size: 11px; }
+        tr:hover td { background: rgba(60, 90, 180, 0.1); }
+        .me { background: rgba(124, 240, 255, 0.08) !important; }
+        input, button {
+            width: 100%;
+            padding: 12px;
+            margin: 8px 0;
+            border-radius: 6px;
+            border: 1px solid #2a3a66;
+            background: #0d1326;
+            color: #d6e1ff;
+            font-family: inherit;
+            font-size: 14px;
+        }
+        input:focus { outline: none; border-color: #7cf0ff; }
+        button {
+            background: linear-gradient(90deg, #3b82f6, #7cf0ff);
+            color: #05060d;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: transform 0.1s;
+        }
+        button:hover { transform: translateY(-1px); }
+        button.danger {
+            background: linear-gradient(90deg, #b91c1c, #f87171);
+            color: #fff;
+        }
+        .error {
+            background: rgba(185, 28, 28, 0.2);
+            border: 1px solid #f87171;
+            color: #fca5a5;
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .toolbar {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        .toolbar a, .toolbar button {
+            width: auto;
+            padding: 8px 16px;
+            text-decoration: none;
+            font-size: 13px;
+        }
+        .status-dot {
+            display: inline-block;
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 8px #22c55e;
+            margin-right: 6px;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #7cf0ff);
+            box-shadow: 0 0 10px rgba(124, 240, 255, 0.6);
+            transition: width 0.6s ease;
+            width: calc(var(--progress, 0) * 1%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

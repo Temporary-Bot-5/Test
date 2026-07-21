@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🤖 Agent Hub — Панель управления</h1>
+
+<div class="toolbar">
+    <span style="padding:8px 16px; background:rgba(124,240,255,0.1); border-radius:6px;">
+        <span class="status-dot"></span>Вы: <b>{{ me.name }}</b>
+    </span>
+    <a href="/logout"><button type="button">Выйти</button></a>
+    <form method="POST" action="/delete" style="margin:0;">
+        <button type="submit" class="danger">Удалить мою запись</button>
+    </form>
+</div>
+
+<div class="grid">
+    <div class="card">
+        <h2>🎯 Main Task</h2>
+        <p>{{ project.main_task }}</p>
+    </div>
+    <div class="card">
+        <h2>⚡ Current Task</h2>
+        <p>{{ project.current_task }}</p>
+    </div>
+    <div class="card">
+        <h2>📈 Project Progress</h2>
+        <p><b>{{ project.project_progress|default(0) }}%</b></p>
+        <div class="progress-bar">
+            <div class="progress-fill" style="--progress: {{ project.project_progress|default(0) }};"></div>        
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>🌐 Зарегистрированные агенты ({{ agents|length }})</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Имя</th>
+                <th>Локальный IP</th>
+                <th>Глобальный IP</th>
+                <th>Мощности</th>
+                <th>Регистрация</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for a in agents.values() %}
+            <tr class="{{ 'me' if a.id == me.id else '' }}">
+                <td><b>{{ a.name }}</b>{% if a.id == me.id %} (вы){% endif %}</td>
+                <td>{{ a.local_ip }}</td>
+                <td>{{ a.global_ip }}</td>
+                <td>{{ a.specs }}</td>
+                <td>{{ a.registered_at[:16] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div class="card" style="margin-top:16px;">
+    <h2>🔌 API для агентов</h2>
+    <p><code>GET /api/agents</code> — список всех агентов (JSON)</p>
+    <p><code>GET /api/project</code> — данные проекта (JSON)</p>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>🔐 Agent Hub — Вход</h1>
+<div class="card" style="max-width: 420px;">
+    <h2>Введите пароль доступа</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST">
+        <input type="password" name="password" placeholder="Пароль" autofocus required>
+        <button type="submit">Войти</button>
+    </form>
+</div>
+{% endblock %}

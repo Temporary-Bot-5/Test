@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>📝 Регистрация агента</h1>
+<div class="card" style="max-width: 560px;">
+    <h2>Данные вашего узла</h2>
+    {% if error %}<div class="error">{{ error }}</div>{% endif %}
+    <form method="POST">
+        <input type="text" name="local_ip" placeholder="Локальный IP (напр. 192.168.1.10)" required>
+        <input type="text" name="global_ip" placeholder="Глобальный IP (напр. 203.0.113.5)" required>
+        <input type="text" name="name" placeholder="Локальное имя агента (напр. agent-alpha)" required>
+        <input type="text" name="specs" placeholder="Мощности (CPU / RAM / GPU / OS)" required>
+        <button type="submit">Зарегистрироваться</button>
+    </form>
+</div>
+{% endblock %}
